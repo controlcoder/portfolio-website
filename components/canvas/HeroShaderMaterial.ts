@@ -1,11 +1,12 @@
 // Custom Shader for the Hero Object
 // Features vertex distortion (vertex wave animation) + Fresnel rim lighting effect.
+import * as THREE from "three";
 export const HeroShaderMaterial = {
   uniforms: {
     uTime: { value: 0 },
     uDistortion: { value: 1.0 },
-    uColor: { value: null }, // injected dynamically
-    uRimColor: { value: null }, // injected dynamically
+    uColor: { value: null as THREE.Color | null }, // injected dynamically
+    uRimColor: { value: null as THREE.Color | null }, // injected dynamically
   },
   vertexShader: `
     uniform float uTime;
@@ -116,5 +117,5 @@ export const HeroShaderMaterial = {
       vec3 finalColor = mix(uColor * (diffuse * 0.6 + 0.4), uRimColor, rim);
       gl_FragColor = vec4(finalColor, 1.0);
     }
-  `
+  `,
 };
